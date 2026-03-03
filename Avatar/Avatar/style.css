@@ -1,0 +1,180 @@
+:root {
+  --monster-color: #08353b;    /* Color de piel */
+  --eye-size: 70px;            /* Tamaño de ojos */
+  --antenna-height: 150px;    /* Altura de antena */
+  --mouth-width: 25px;   
+  --mouth2-width: 25px;      /* Ancho de boca */
+  --bg-color: #000000;         /* Color de fondo de la web */
+}
+
+/* Añado id para agregarle un nombre */
+#nombre {
+  background-color: aliceblue;
+  margin-bottom: 100px;
+}
+
+
+/* ESTRUCTURA DEL MONSTRUO  */
+body {
+  background-color: var(--bg-color);
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px;
+}
+
+.monster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* La Antena usa la variable de altura */
+.antenna {
+  width: 20px;
+  margin-left: 200px;
+  height: var(--antenna-height);
+  background-color: var(--monster-color);
+  border-radius: 5px 5px 0 0;
+  position: absolute;
+}
+
+/* Añado otra antena con diferentes características */
+.antenna1 {
+  margin-right: 200px;
+   width: 20px;
+  height: var(--antenna-height);
+  background-color: var(--monster-color);
+  border-radius: 5px 5px 0 0;
+  position: absolute;
+}
+
+/* Añado otra antena con diferentes características para uarla como pie izquierdo*/
+.antenna2 {
+  margin-right: 200px;
+  margin-left: 75px;
+  margin-top: 125px;
+   width: 20px;
+  height: var(--antenna-height);
+  background-color: var(--monster-color);
+  border-radius: 5px 5px 0 0;
+  position: absolute;
+}
+
+/* Añado otra antena con diferentes características para uarla como pie derecho*/
+.antenna3 {
+  margin-right: 200px;
+  margin-left: 325px;
+  margin-top: 125px;
+   width: 20px;
+  height: var(--antenna-height);
+  background-color: var(--monster-color);
+  border-radius: 5px 5px 0 0;
+  position: absolute;
+}
+/* pseudo elementos. After inserta contenido justo después del contenido real del elemento.*/
+/* Lo creamos para hacer la bola de la antena */
+
+.antenna::after {
+  content: '';
+  position: absolute;
+  /* Edito los margenes para colocarlo de forma que queden como manos */
+  top: -10px;
+  left: -2px;
+  width: 100px;
+  height: 20px;
+  background-color: aqua; /* Cambio el color de la punta de la antena para convertirla en platillos*/
+  border-radius: 5%; /* Edito el border radius para que sea más cuadrado*/
+  filter: brightness(1.2); 
+}
+
+.antenna1::after {
+  content: '';
+  position: absolute;
+  /* Edito los margenes para colocarlo de forma que queden como manos */
+  top: -10px;
+  left: -75px;
+  width: 100px;
+  height: 20px;
+  background-color: aqua; /* Cambio el color de la punta de la antena para convertirla en platillos*/
+  border-radius: 5%; /* Edito el border radius para que sea más cuadrado*/
+  filter: brightness(1.2); 
+}
+
+/* El Cuerpo usa el color de piel */
+.body {
+  width: 200px;
+  height: 220px;
+  background-color: var(--monster-color);
+  border-radius: 80px 80px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 0 #08353b;
+}
+
+/* Los ojos usan la variable de tamaño */
+.eye {
+  width: var(--eye-size);
+  height: var(--eye-size);
+  background-color: rgb(234, 141, 141);
+  border-radius: 50%;
+  display: inline-block;
+  margin: 15px;
+  position: relative;
+}
+
+/* pseudo elementos. After inserta contenido justo después del contenido real del elemento.*/
+/* Lo creamos para hacer el cículo negro del ojo */
+.eye::before {
+  content: '';
+  width: 25%;
+  height: 50%;
+  background-color: #2d3436;
+  border-radius: 50%;
+  position: absolute;
+  top: 25%;
+  left: 25%;
+}
+
+/* Cambio el color y la anchura de la boca para que parezcan labios*/
+/* La boca usa la variable de ancho */
+.mouth {
+  width: var(--mouth-width);
+  height: 75px;
+  background-color: #eb4242;
+  border-radius: 20px;
+  margin-top: 25px;
+  padding: 25px;
+}
+
+/* Añadimos otro labio*/
+/* Cambio el color y la anchura de la boca para que parezcan labios*/
+.mouth2 {
+  width: var(--mouth-width);
+  height: 75px;
+  background-color: #eb4242;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+.controls {
+  margin-top: 40px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+span::before {
+  content: "$"; /* Añade el símbolo antes */
+  color: green;
+}
+
+span::after {
+  content: " (Oferta)"; /* Añade el texto después */
+  font-size: 0.8rem;
+  color: red;
+}
